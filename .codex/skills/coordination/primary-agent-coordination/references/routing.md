@@ -1,8 +1,10 @@
 # Routing
 
-## Direct-request exception
+## Direct flow
 
-The root agent may answer without coordinated flow only when ALL criteria hold: the request is narrow and limited; derives from existing local state; is strictly read-only with no worktree, index, refs, memory, cache, or external-state change; changes no artifact; and requires no specialist judgment, readiness gate, agent, review, or verification. Otherwise start the coordinated flow. Commit, push, editing, memory/cache updates, publishing, and external-state queries are not direct requests.
+Use the direct flow for narrow, low-risk work within the root agent's responsibility. A documentation typo or a small code cleanup with known behavior can qualify. Keep the scope brief, run the applicable local checks, and report the result. Handle eligible work without specialist calls or a coordination ledger.
+
+Start the coordinated flow for initiatives and features, complex or higher-risk changes, and work that requires a readiness review, specialist judgment, independent review, or independent verification. An edit to `AGENTS.md` requires `skill_guard` even if it is small. Apply the authorization rules in `AGENTS.md` to destructive operations, publication, and external changes in either flow.
 
 ## Product gate
 
@@ -18,7 +20,7 @@ For a new feature: the root agent directly applies `define-and-govern-product`, 
 
 ## Technical-foundation gate
 
-Before selecting a flow, read `docs/project/technical-foundation.md`:
+Before feature planning or product implementation, including direct maintenance of product code, check `docs/project/technical-foundation.md`. A pending foundation blocks dependent product work. Local editorial tasks and maintenance of harness instructions can proceed under their applicable review rules.
 
 - `ready` and sufficient: continue;
 - `pending`, missing, or insufficient: call `planner` and `architect` with `define-technical-foundation`;
@@ -37,7 +39,7 @@ If review fails, return to the responsible owner and repeat only the necessary c
 
 ## Implementation flow
 
-Use when changing code, tests, contracts, persistence, integrations, or runtime.
+Use for coordinated changes to code, tests, contracts, persistence, integrations, or runtime.
 
 `root business-rule governance when needed -> skill_guard impact inventory when applicable -> planner/architect by risk -> backend and/or frontend -> assigned owners synchronize affected skills -> quality review and backend verification -> frontend_verifier when selected -> skill_guard final audit when applicable -> root final`
 
@@ -49,11 +51,11 @@ Failures return to the owner of a proven cause. An uncertain cause remains block
 
 ## Short flow
 
-A short flow is a reduced planning or implementation flow for a simple, local, low-risk task—not a third process. Record skipped stages and preserve every `AGENTS.md` invariant.
+Use the short flow for simple, local, low-risk maintenance that still requires coordination. Record the objective, scope, acceptance, checks, and reason for skipping planning in task memory. Preserve applicable readiness gates and reviews. Apply the direct flow when the root can complete the work and its checks independently.
 
 ## Planner selection and feature Technical Design
 
-Assess complexity and risk before selecting `planner`. Simple, local, low-risk maintenance with known behavior may use explicit scope -> implementation -> proportional quality review. Record objective, scope, acceptance, checks, and why planning is skipped in task memory. This remains coordinated work, not the read-only exception. New initiatives/features still require a PRD and product catalog readiness; short flow does not bypass product review for changed rules or the foundation gate.
+Assess complexity and risk before selecting `planner`. Every initiative or feature requires a PRD. A feature must be `ready-for-planning` in the product catalog before its PRD is created. Apply product governance to changed business rules and check technical-foundation readiness before feature planning or product implementation.
 
 For features: Product definition (root agent) -> PRD -> conditional Technical Design -> executable PRD or vertical specs -> implementation -> quality -> applicable verification. Select `architect` for material boundary, data, concurrency, failure, security, compatibility, migration, or rollout decisions. Simple technical decisions stay in PRD/spec; relevant architecture needs explicit Technical Design produced or reviewed by `architect`, embedded or linked. Return the design to `planner` before declaring dependent contracts ready. Unresolved critical design blocks dependent implementation. Durable project-wide decisions also belong in an ADR and the current foundation.
 

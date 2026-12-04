@@ -26,7 +26,7 @@ Do not approve from the implementer's report alone, replace a selected `frontend
 
 ## Contract adherence
 
-Review applicable feature Technical Design alongside PRD/spec and canonical rules. For root-selected short-flow maintenance, review recorded scope, acceptance, checks, and the risk justification in place of new planning artifacts. This exception does not exempt features from PRDs.
+Review applicable feature Technical Design alongside PRD/spec and canonical rules. For coordinated short-flow maintenance, review the recorded scope, acceptance, checks, and risk justification. Every initiative or feature requires a PRD.
 
 In planning review, confirm explicit rule semantics, GWT scenarios, risk-proportional test levels, applicable UI states and visual evidence expectations; reject unnecessary production or concrete test implementation in planning. In implementation review, map each relevant scenario and criterion to actual behavior and tests, including failure/edge cases. Passing tests alone do not establish contract adherence. Record missing coverage and visual evidence, and preserve verifier ownership.
 
