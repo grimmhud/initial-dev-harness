@@ -56,15 +56,15 @@ Quality gates are explicit conditions for advancing or completing work. The root
 
 | Stage | Criteria for proceeding |
 |---|---|
-| Definition and planning | The product and technical foundation must be `ready` before feature planning. The feature must be `ready-for-planning` before its PRD is created. |
-| Feature implementation | Requires an `executable` PRD or approved spec, with scope, acceptance criteria, and dependencies resolved. `superseded` contracts do not authorize implementation. |
+| Definition and planning | The product must be `ready` before technical definition. Feature planning requires a `ready` product and technical foundation, plus a feature marked `ready-for-planning` before its PRD is created. |
+| Feature implementation | Requires a `ready` technical foundation and an `executable` PRD or approved spec, with scope, acceptance criteria, and dependencies resolved. `superseded` contracts do not authorize implementation. |
 | Tests | Business-rule changes require unit tests; changes to flows, contracts, persistence, or integrations require integration tests proportional to risk. |
-| Independent review | Implementers do not approve their work alone. Code changes receive `quality` review, including independent backend verification when applicable. |
+| Independent review | Coordinated code changes receive independent `quality` review, including backend verification when applicable. |
 | Frontend verification | When selected by the routing criteria, `frontend_verifier` operates the real flow and presents evidence. An unavailable browser blocks the stage; it does not justify skipping it. |
 | Harness consistency | Changes to instructions, agents, skills, structural memory, or routing require `skill_guard` review. Other changes that may make skills obsolete also require impact analysis and an audit. |
 | Completion | Reported checks require real evidence; the ledger cannot contain pending calls. Failures return to the responsible owner, and blockers must identify a cause and next step. |
 
-Simple maintenance may use the short flow with recorded scope, acceptance criteria, and proportional checks. This does not remove applicable invariants or allow stages to be skipped without justification.
+Simple, local, low-risk maintenance may use the direct flow with a brief scope and proportional local checks. Use the short flow when maintenance still requires coordination, with recorded scope, acceptance criteria, and checks.
 
 This table summarizes the rules; the authoritative sources remain [`AGENTS.md`](AGENTS.md) and the [routing criteria](.codex/skills/coordination/primary-agent-coordination/references/routing.md).
 
@@ -75,10 +75,11 @@ These are the main workflows for understanding and presenting the harness. The r
 | Workflow | When it applies | Agents or prerequisite review | Outcome |
 |---|---|---|---|
 | Initial definition | The repository does not yet have a `ready` product or technical foundation | Root-agent product definition, then `planner` + `architect` | Product and foundation ready for planning |
-| Feature planning | A feature is `ready-for-planning` | `planner` -> `architect` when needed -> `quality` | Executable PRD or approved specs |
-| Backend implementation | The deliverable changes services, contracts, data, or integrations | `backend` -> `quality` (review and backend verification) | Code, tests, and independent technical verification |
-| Frontend implementation | The deliverable changes the interface, states, or navigation | `frontend` -> `quality` -> `frontend_verifier` when selected | Tested interface and applicable technical/visual evidence |
-| Full-stack implementation | Backend and frontend change with settled contracts and scope | `backend` + `frontend` -> `quality` -> `frontend_verifier` when selected | Integrated flow verified end to end |
+| Feature planning | The product and technical foundation are `ready`, and the feature is `ready-for-planning` | `planner` -> `architect` when needed -> `quality` | Executable PRD or approved specs |
+| Direct maintenance | A narrow, low-risk local edit or check that requires no specialist or independent review | Root agent | Completed change and local checks |
+| Coordinated backend implementation | The deliverable changes services, contracts, data, or integrations | `backend` -> `quality` (review and backend verification) | Code, tests, and independent technical verification |
+| Coordinated frontend implementation | The deliverable changes the interface, states, or navigation | `frontend` -> `quality` -> `frontend_verifier` when selected | Tested interface and applicable technical/visual evidence |
+| Coordinated full-stack implementation | Backend and frontend change with settled contracts and scope | `backend` + `frontend` -> `quality` -> `frontend_verifier` when selected | Integrated flow verified end to end |
 | Business-rule change | A rule is created, changed, or removed | Root-agent business-rule review before planning or implementation | Reviewed canonical rule; material change confirmed by the user |
 | Harness evolution | Changes affect `AGENTS.md`, agents, skills, structural memory, or routing | Change owner -> `quality` -> `skill_guard` | Consistent, audited agent system |
 
@@ -88,7 +89,7 @@ Whenever a change may make skills obsolete, the root agent calls `skill_guard` t
 
 - **Initial definition** prevents choosing the stack and architecture before the problem is clear.
 - **Planning** separates product and technical decisions from writing code.
-- **Implementation** selects only applicable capabilities and requires approved scope, proportional tests, and review by another agent.
+- **Coordinated implementation** selects applicable capabilities and requires approved scope, proportional tests, and independent review.
 - **Rule changes** require review of the canonical business rules to prevent silent changes to business behavior.
 - **Harness evolution** protects the coordination system from conflicting rules or broken references.
 
@@ -108,7 +109,7 @@ Given/When/Then scenarios make rules, states, errors, and contracts verifiable. 
 
 For UI work, planning records applicable states, accessibility, and `Visual evidence expectations`. It defines what must be proven; the frontend verifier decides how to operate the browser, capture screenshots, and map evidence to criteria. Mockups do not replace real verification.
 
-The root agent assesses complexity and risk before calling planner. Simple maintenance may follow explicit scope -> implementation -> proportional quality review, with a recorded justification. Features still require a PRD and product/foundation gates; the exception does not remove rule review or quality guarantees.
+The root agent assesses complexity and risk before calling planner. Direct maintenance uses a brief scope and proportional local checks. Coordinated maintenance can use the short flow and receives any required independent review. Every initiative or feature requires a PRD and must satisfy applicable readiness gates.
 
 ## First step in a new project
 
@@ -120,7 +121,7 @@ docs/project/START_HERE.md. Define the product first, then the technical foundat
 Do not plan features or implement code while the readiness gates remain pending.
 ```
 
-The user does not need to choose the other agents. Feature planning begins only when the product and technical foundation are `ready`; every feature implementation starts from an `executable` PRD or approved spec. Simple, local, low-risk maintenance may use the short flow with recorded scope, acceptance criteria, and checks.
+The root agent selects the agents required for coordinated work. Feature planning begins when the product and technical foundation are `ready` and the feature is `ready-for-planning`. Every feature implementation starts from an `executable` PRD or approved spec.
 
 <details>
 <summary>What initial definition prepares</summary>
@@ -136,9 +137,9 @@ The user does not need to choose the other agents. Feature planning begins only 
 
 The root agent executes the `primary-agent-coordination` skill directly; coordination is not delegated to a subagent. The project uses a **hub-and-spoke** model for all work requiring coordination: the root agent applies readiness gates, selects specialized agents, tracks their handoffs, and consolidates the final response. Agents can exchange messages through the infrastructure, but the official flow does not depend on direct conversations between them: coordination is centralized in the root agent.
 
-A request can be answered directly, without starting the coordinated flow, only when ALL criteria are met: it is narrow and limited, derives from existing local state, is strictly read-only without changing the worktree, index, refs, memory, cache, or external state, changes no artifact, and requires no specialist judgment, readiness gate, agent, review, or verification. If any criterion fails, the root agent starts the coordinated flow.
+The root agent can handle narrow, low-risk requests directly, including small local edits and checks. Initiatives, features, complex or higher-risk requests, and work that requires resolving a readiness gate, specialist judgment, or independent review or verification use the coordinated flow. An edit to harness rules still requires `skill_guard`.
 
-The diagram below represents the coordinated flow, which begins when the direct-request exception does not apply:
+The diagram shows the coordinated flow.
 
 ```mermaid
 flowchart TB

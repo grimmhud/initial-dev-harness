@@ -7,7 +7,7 @@ description: Implement an executable PRD or approved spec end to end while prese
 
 This flow starts with a sufficiently ready executable artifact—an `executable` PRD or a spec derived from a PRD—and ends with the implementer's handoff to `quality`. Agent selection and later stages belong to the root agent.
 
-For simple local low-risk maintenance, the root may explicitly select the short flow instead: recorded objective, scope, acceptance, and checks substitute for a new PRD/spec. This exception does not apply to new features, bypass applicable product/foundation gates, or waive proportional quality review. Apply artifact-specific preconditions below to feature work.
+For coordinated maintenance, the root may select the short flow and supply a recorded objective, scope, acceptance, and checks. Preserve applicable product and foundation gates and independent quality review. Follow `AGENTS.md` for root-only maintenance and apply the artifact-specific preconditions below to feature work.
 
 ## Preconditions
 

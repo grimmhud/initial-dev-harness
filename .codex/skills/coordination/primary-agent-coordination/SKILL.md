@@ -7,21 +7,21 @@ description: Guide the root agent from intake to handoff with real agent routing
 
 ## When to use
 
-Use this in the root agent for every request that does not fully satisfy the direct-request exception, especially multi-agent, substantial, risky work or changes to rules, agents, skills, or structural memory. This skill is not a selectable agent and must not be delegated to an orchestration subagent.
+The root agent applies this skill to requests that require coordination under `AGENTS.md`, including initiatives and features, complex or higher-risk work, and changes to rules, agents, skills, or structural memory. The root agent owns coordination.
 
-The direct-request exception applies only when ALL criteria hold: the request is narrow and limited; derives from existing local state; is strictly read-only with no worktree, index, refs, memory, cache, or external-state change; changes no artifact; and requires no specialist judgment, readiness gate, agent, review, or verification.
+Classify the request before starting the procedure. Handle narrow, low-risk work directly when it requires no readiness review, specialist judgment, independent review, or independent verification. Direct work can include small local edits and proportional local checks. Follow [the routing criteria](references/routing.md) for examples.
 
 ## Procedure
 
 1. Read `AGENTS.md`, the product definition, technical foundation, memory skill, stable context, and `active-task.md`; initialize memory if needed.
-2. If the product definition is missing, `pending`, or insufficient, directly apply `define-and-govern-product` before technical planning, architecture, or implementation.
+2. If technical planning, architecture, or product implementation depends on a missing, `pending`, or insufficient product definition, directly apply `define-and-govern-product` before that work.
 3. Directly review every business-rule addition, change, removal, or domain conflict using `define-and-govern-product` and update the canonical source. Keep material or conflicting changes `blocked` until explicit user confirmation.
 4. For a change that may make skills obsolete, apply `synchronize-affected-skills`; record the impact matrix, correction owners, and final `skill_guard` audit.
-5. When the product is sufficient but the technical foundation is not, apply `define-technical-foundation` with `planner` and `architect` before implementation.
-6. Discover feature planning and repository state, then classify the task as planning or implementation. Assess complexity/risk before selecting `planner`; use a short flow for simple local maintenance only with recorded scope, acceptance, checks, and justification. Features still require PRDs. Apply the conditional Technical Design routing in `references/routing.md`.
+5. When feature planning or product implementation depends on a missing, `pending`, or insufficient technical foundation and the product definition is sufficient, apply `define-technical-foundation` with `planner` and `architect` before that work.
+6. Discover the applicable planning artifacts and repository state. Assess complexity and risk before selecting `planner`. For local maintenance that requires coordination, use the short flow with recorded scope, acceptance, checks, and justification. Every initiative or feature requires a PRD. Apply the conditional Technical Design routing in `references/routing.md`.
 7. Select agents and create the ledger before calling them. Invoke each through a real agent tool and update `selected` to `called`, then `handoff_received` or `blocked`.
 8. Update `active-task.md` after each meaningful phase.
-9. Require `quality` for code. With backend, `quality` also applies `verify-backend-flow`. Select `frontend_verifier` by the routing rules. Require `skill_guard` for agent-system changes or affected-skill synchronization.
+9. Require `quality` for coordinated code changes. With backend, `quality` also applies `verify-backend-flow`. Select `frontend_verifier` by the routing rules. Require `skill_guard` for agent-system changes or affected-skill synchronization.
 10. Promote only durable information to decisions, projects, runbooks, or errors.
 11. Before completion, apply [the final-handoff contract](references/final-handoff.md), consolidate all actual test and verification evidence from participating agents, terminalize the ledger, incorporate the last handoff, leave `active-task.md` `idle` or `blocked`, write the session, and produce the final handoff. Use repository-relative paths in memory.
 
